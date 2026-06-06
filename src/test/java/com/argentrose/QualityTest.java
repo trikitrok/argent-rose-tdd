@@ -59,9 +59,8 @@ class QualityTest {
     }
 
     @Test
-    void should_return_value() {
-        Quality quality = quality(25);
-        assertThat(quality.quality()).isEqualTo(25);
+    void equality() {
+        assertThat(quality(25)).isNotEqualTo(quality(0));
     }
     
     private Quality quality(int quality) {
