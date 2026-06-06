@@ -29,13 +29,10 @@ public class ArgentRoseStoreTest {
 	@DisplayName("Updating a non expired regular product decreases its quality by 2 and decreases its sell-in by 1")
 	void not_expired_regular_product_update(int quality) {
 		ArgentRoseStore store = argentRoseStoreWith(regularProduct(1, quality));
-		System.out.println(store);
 
 		store.update();
 
 		assertThat(store).isEqualTo(argentRoseStoreWith(regularProduct(0, quality -2)));
-		
-		System.out.println(store);
 	}
 
 	@Test
