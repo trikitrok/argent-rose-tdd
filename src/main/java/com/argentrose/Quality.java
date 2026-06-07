@@ -23,8 +23,9 @@ public final class Quality {
         return createQuality(MIN_QUALITY);
     }
 
-    private static Quality createQuality(int newQuality) {
-        return new Quality(Math.clamp(newQuality, MIN_QUALITY, MAX_QUALITY));
+    @Override
+    public int hashCode() {
+        return Objects.hash(quality);
     }
 
     @Override
@@ -40,8 +41,7 @@ public final class Quality {
         return "Quality[quality=%d]".formatted(quality);
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(quality);
+    private static Quality createQuality(int newQuality) {
+        return new Quality(Math.clamp(newQuality, MIN_QUALITY, MAX_QUALITY));
     }
 }

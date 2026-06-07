@@ -21,12 +21,9 @@ public class Product {
         updateQuality();
     }
 
-    private void updateQuality() {
-        this.quality = qualityUpdatePolicy.update(quality, sellIn);
-    }
-
-    private void decreaseSellIn() {
-        this.sellIn = this.sellIn - 1;
+    @Override
+    public int hashCode() {
+        return Objects.hash(description, quality, sellIn);
     }
 
     @Override
@@ -36,16 +33,19 @@ public class Product {
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hash(description, quality, sellIn);
-    }
-
-    @Override
     public String toString() {
         return new StringJoiner(", \n", Product.class.getSimpleName() + "[", "]")
                 .add("description='" + description + "'")
                 .add("quality=" + quality)
                 .add("sellIn=" + sellIn)
                 .toString();
+    }
+
+    private void updateQuality() {
+        this.quality = qualityUpdatePolicy.update(quality, sellIn);
+    }
+
+    private void decreaseSellIn() {
+        this.sellIn = this.sellIn - 1;
     }
 }
